@@ -1,0 +1,56 @@
+"""
+Configuration settings for the Intelligent OS Health & Performance Analytics System (OSCP).
+"""
+import os
+from pathlib import Path
+
+# Base Paths
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_PATH = Path(os.getenv("OSCP_DATABASE_PATH", str(BASE_DIR / "os_monitor.db")))
+
+# Data Collection & Timing Settings
+COLLECTION_INTERVAL = float(os.getenv("OSCP_COLLECTION_INTERVAL", "1.0"))
+DASHBOARD_REFRESH_INTERVAL = float(os.getenv("OSCP_DASHBOARD_REFRESH_INTERVAL", "1.0"))
+SAMPLE_INTERVAL_SECONDS = COLLECTION_INTERVAL  # Backward-compatible alias
+TOP_PROCESSES_COUNT = int(os.getenv("OSCP_TOP_PROCESSES_COUNT", "35"))
+METRICS_HISTORY_RETENTION_HOURS = int(os.getenv("OSCP_RETENTION_HOURS", "48"))
+PRUNE_ON_STARTUP = os.getenv("OSCP_PRUNE_ON_STARTUP", "true").lower() in ("true", "1", "yes")
+
+# Background Analytics Cadence
+ANALYTICS_INTERVAL = float(os.getenv("OSCP_ANALYTICS_INTERVAL", "1.0"))
+LEAK_SCAN_INTERVAL_CYCLES = int(os.getenv("OSCP_LEAK_SCAN_INTERVAL_CYCLES", "20"))
+DB_PRUNE_INTERVAL_CYCLES = int(os.getenv("OSCP_DB_PRUNE_INTERVAL_CYCLES", "100"))
+
+# OS Bottleneck Thresholds (%)
+CPU_BOTTLENECK_THRESHOLD = 85.0
+CPU_CRITICAL_THRESHOLD = 95.0
+RAM_BOTTLENECK_THRESHOLD = 85.0
+RAM_CRITICAL_THRESHOLD = 92.0
+SWAP_WARNING_THRESHOLD = 30.0
+SWAP_CRITICAL_THRESHOLD = 60.0
+DISK_BUSY_THRESHOLD = 80.0
+DISK_IO_MB_THRESHOLD = 50.0
+NET_IO_MB_THRESHOLD = 20.0
+RUNAWAY_PROCESS_CPU_THRESHOLD = 70.0
+THREAD_EXPLOSION_THRESHOLD = 2500
+
+# Machine Learning & Anomaly Detection Parameters
+ISOLATION_FOREST_CONTAMINATION = 0.02
+ISOLATION_FOREST_ESTIMATORS = int(os.getenv("OSCP_ISOLATION_ESTIMATORS", "35"))
+ZSCORE_ANOMALY_THRESHOLD = 3.0
+IQR_MULTIPLIER = 2.0
+ANOMALY_WINDOW_SIZE = 30
+ANOMALY_DEBOUNCE_SECONDS = 30.0  # Cooldown between duplicate metric anomaly alerts
+SINGLE_CORE_CPU_MIN_OVERALL = 50.0  # Overall CPU must exceed this before single-core pegging flags a bottleneck
+
+# Memory Leak Detection Parameters
+LEAK_DETECTION_WINDOW_SAMPLES = int(os.getenv("OSCP_LEAK_DETECTION_WINDOW_SAMPLES", "10"))
+LEAK_MIN_SLOPE_MB_PER_SEC = 0.05     # ~3MB per minute
+LEAK_MIN_R2_SCORE = 0.75
+LEAK_MIN_ABSOLUTE_GROWTH_MB = 10.0
+
+# System Health Scoring Weights
+HEALTH_WEIGHT_CPU = 0.30
+HEALTH_WEIGHT_MEMORY = 0.30
+HEALTH_WEIGHT_DISK = 0.20
+HEALTH_WEIGHT_PROCESS = 0.20
