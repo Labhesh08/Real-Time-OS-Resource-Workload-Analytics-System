@@ -1,5 +1,7 @@
 # ⚡ Real-Time OS Resource & Workload Analytics System
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://real-time-os-resource-workload-analytics-system.streamlit.app/)
+
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Plotly](https://img.shields.io/badge/Plotly-5.18%2B-3F4F75?logo=plotly&logoColor=white)](https://plotly.com/)
@@ -8,7 +10,7 @@
 [![Tests](https://img.shields.io/badge/pytest-31%20passed-10B981?logo=pytest&logoColor=white)](#9-actual-results--verification)
 
 > **Official Project Title:** *Real-Time OS Resource & Workload Analytics System* (Intelligent OS Health & Performance Analytics System)  
-> **Live Demo (Streamlit Community Cloud):** *Deployment URL will be added here after hosting is completed.*
+> **🚀 Live Demo (Streamlit Community Cloud):** [https://real-time-os-resource-workload-analytics-system.streamlit.app/](https://real-time-os-resource-workload-analytics-system.streamlit.app/)
 
 > **☁️ Important Note on Cloud Hosting:** When deployed on Streamlit Community Cloud, all displayed CPU, RAM, swap, disk, network, and process metrics reflect the **hosted Linux cloud container**, **not** the visitor's personal computer. To monitor your own PC in real time, clone and run the application locally.
 
@@ -327,4 +329,4 @@ python tools/workload_simulator.py --mode anomaly --duration 10
 | **Main file path** | `app.py` |
 | **Python dependencies** | `requirements.txt` (`streamlit>=1.44.0`) |
 | **Theme & server config** | `.streamlit/config.toml` |
-| **Live URL** | *Pending deployment — will be updated once live.* |
+| **Live URL** | [https://real-time-os-resource-workload-analytics-system.streamlit.app/](https://real-time-os-resource-workload-analytics-system.streamlit.app/) |
