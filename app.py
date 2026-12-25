@@ -150,6 +150,22 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+# Detect Cloud vs Local Hosting Environment (without altering local monitoring)
+def is_cloud_environment() -> bool:
+    if os.getenv("OSCP_CLOUD_MODE", "").lower() in ("1", "true", "yes"):
+        return True
+    if os.getenv("STREAMLIT_SHARING_MODE") or os.getenv("IS_STREAMLIT_CLOUD"):
+        return True
+    if sys.platform != "win32" and (
+        os.path.exists("/mount/src")
+        or os.getenv("HOME", "").startswith("/home/appuser")
+        or os.getenv("HOSTNAME", "").startswith("streamlit")
+    ):
+        return True
+    return False
+
+IS_CLOUD_ENV = is_cloud_environment()
+
 # Initialize Database and Background Monitor in Session State
 @st.cache_resource
 def get_db_manager() -> DatabaseManager:
@@ -181,6 +197,10 @@ with st.sidebar:
     st.markdown(f"**OS:** `{sys_name} {sys_release}`")
     st.markdown(f"**CPU:** `{cpu_count_phys} Cores / {cpu_count_logical} Threads`")
     st.markdown(f"**Total RAM:** `{total_ram_gb} GB`")
+    if IS_CLOUD_ENV:
+        st.caption("☁️ **Source:** Cloud container host (not visitor PC)")
+    else:
+        st.caption("💻 **Source:** Local host machine")
     
     boot_time = datetime.fromtimestamp(psutil.boot_time())
     uptime_delta = datetime.now() - boot_time
@@ -248,7 +268,10 @@ with st.sidebar:
     # Prevention & Guardrails Policy
     st.markdown("##### 🛡️ Safeguards & Prevention")
     st.markdown("<span style='color:#10b981;font-weight:600;'>● Kernel Shield: Active</span>", unsafe_allow_html=True)
-    st.caption("Essential Windows subsystems (PID 4, csrss, dwm, etc.) are protected from accidental termination.")
+    if os.name == "nt":
+        st.caption("Essential Windows subsystems (PID 4, csrss, dwm, etc.) are protected from accidental termination.")
+    else:
+        st.caption("Active monitor runtime and protected OS processes cannot be terminated. Working-set trimming is Windows-only.")
     
     auto_throttle = st.checkbox("Auto-throttle runaway CPU (>90%)", value=False, help="Automatically lowers the CPU priority of non-protected processes pegging the CPU.")
 
@@ -280,6 +303,13 @@ if not latest_snapshot or ((now - float(latest_snapshot.get("timestamp", 0.0))) 
     )
     db.insert_analysis_snapshot(fast_snap)
     latest_snapshot = fast_snap
+
+# --- MAIN DASHBOARD HEADER & ENVIRONMENT BANNER ---
+if IS_CLOUD_ENV:
+    st.info(
+        "☁️ **Cloud Environment Metrics:** This live deployment monitors the **hosted Linux cloud container**, "
+        "not your personal computer. Clone and run `streamlit run app.py` locally to monitor your own PC."
+    )
 
 # --- MAIN DASHBOARD TABS ---
 tab_overview, tab_bottlenecks, tab_leaks, tab_processes, tab_history, tab_stress = st.tabs([
